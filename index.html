@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#4f342b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Our Places">
+  <title>Our Places</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./animations.css">
+</head>
+<body>
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <div class="splash-mark">♡</div>
+      <h1>Our Places</h1>
+      <p>The places that became part of our story.</p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">A Lifetime Collection</p>
+        <h1>Our Places</h1>
+        <p>The places that became part of our story.</p>
+      </div>
+      <button id="openDedicationTop" class="ghost-button" type="button">Dedication</button>
+    </header>
+
+    <main class="content">
+      <section id="libraryScreen" class="screen active" aria-labelledby="libraryTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The Library</p>
+            <h2 id="libraryTitle">Our volumes</h2>
+          </div>
+        </div>
+
+        <article id="volumeCard" class="volume-card" tabindex="0" role="button" aria-label="Open Volume I">
+          <div class="book-cover">
+            <span class="book-number">I</span>
+            <div class="book-title">
+              <span>Volume I</span>
+              <strong>Santo Stefano di Sessanio</strong>
+              <small>23–25 August 2026</small>
+            </div>
+          </div>
+          <div class="volume-details">
+            <span class="status-pill">Waiting to be written</span>
+            <p>The first page of a library we will fill together.</p>
+            <button id="openVolumeButton" class="primary-button" type="button">Open Volume I</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="volumeScreen" class="screen" aria-labelledby="volumeTitle">
+        <button class="back-button" data-go="libraryScreen" type="button">← Library</button>
+        <article class="paper-page">
+          <p class="eyebrow">Volume I</p>
+          <h2 id="volumeTitle">Santo Stefano di Sessanio</h2>
+          <p class="date-line">23–25 August 2026</p>
+          <div class="divider"></div>
+          <p class="waiting-copy">Waiting to be written together…</p>
+          <p class="soft-copy">
+            During the journey, this volume will begin to hold photographs, words and small moments.
+          </p>
+          <button id="openDedicationVolume" class="primary-button" type="button">Read the dedication</button>
+        </article>
+      </section>
+
+      <section id="memoriesScreen" class="screen" aria-labelledby="memoriesTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Memories</p>
+            <h2 id="memoriesTitle">The first page is waiting</h2>
+          </div>
+        </div>
+        <article class="empty-state">
+          <div class="empty-icon">♡</div>
+          <h3>No memories yet</h3>
+          <p>Photo and memory capture arrives in Version 4.0.3.</p>
+          <button class="secondary-button" data-go="libraryScreen" type="button">Return to the library</button>
+        </article>
+      </section>
+
+      <section id="settingsScreen" class="screen" aria-labelledby="settingsTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Settings</p>
+            <h2 id="settingsTitle">Foundation release</h2>
+          </div>
+        </div>
+        <article class="settings-card">
+          <div>
+            <strong>Version</strong>
+            <span>4.0.1 Foundation</span>
+          </div>
+          <div>
+            <strong>Offline status</strong>
+            <span id="offlineStatus">Checking…</span>
+          </div>
+          <div>
+            <strong>Opening screen</strong>
+            <button id="replaySplash" class="text-button" type="button">Replay</button>
+          </div>
+          <div>
+            <strong>Dedication</strong>
+            <button id="openDedicationSettings" class="text-button" type="button">Read</button>
+          </div>
+        </article>
+        <p class="settings-note">
+          This release intentionally contains no itinerary, planner, photographs or merging tools.
+        </p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-button active" data-screen="libraryScreen" type="button">
+        <span>▤</span><small>Library</small>
+      </button>
+      <button class="nav-button" data-screen="volumeScreen" type="button">
+        <span>▱</span><small>Volume</small>
+      </button>
+      <button class="nav-button" data-screen="memoriesScreen" type="button">
+        <span>♡</span><small>Memories</small>
+      </button>
+      <button class="nav-button" data-screen="settingsScreen" type="button">
+        <span>⚙</span><small>Settings</small>
+      </button>
+    </nav>
+  </div>
+
+  <div id="dedicationModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="dedicationTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="modal-sheet paper-page">
+      <button class="modal-close" data-close-modal type="button" aria-label="Close dedication">×</button>
+      <p class="eyebrow">The First Page</p>
+      <h2 id="dedicationTitle">For My Beautiful Wife</h2>
+      <div class="divider"></div>
+      <p>
+        I wanted to create something that would grow with us.
+      </p>
+      <p>
+        Not simply a record of where we travelled, but a home for every place that became part of our story.
+      </p>
+      <p>
+        This is only the first volume.
+      </p>
+      <p>
+        I hope we will spend the rest of our lives filling the shelves together.
+      </p>
+      <p class="signature">With all my love,<br>Tony</p>
+    </article>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
